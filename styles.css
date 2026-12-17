@@ -1,0 +1,202 @@
+/* Базові стилі та скидання відступів */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #f4f6f9;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+/* Фіксована навігаційна панель зверху вікна перегляду */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #0f172a;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+#navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 2rem;
+}
+
+#navbar a {
+  display: block;
+  color: #f8fafc;
+  text-decoration: none;
+  padding: 1.2rem 1.5rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+#navbar a:hover {
+  background-color: #38bdf8;
+  color: #0f172a;
+}
+
+/* Розділ привітання на всю висоту вікна перегляду */
+#welcome-section {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  color: #f8fafc;
+  padding: 0 1rem;
+}
+
+#welcome-section h1 {
+  font-size: 3.5rem;
+  margin-bottom: 0.75rem;
+}
+
+#welcome-section p {
+  font-size: 1.4rem;
+  color: #38bdf8;
+  font-weight: 400;
+}
+
+/* Розділ проєктів */
+#project-section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  scroll-margin-top: 60px;
+}
+
+#project-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 2.5rem;
+  color: #0f172a;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.project-tile {
+  background-color: #1e293b;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.project-tile a {
+  text-decoration: none;
+  color: #f8fafc;
+  display: block;
+}
+/* Картинка-скріншот по центру картки без обрізання */
+.project-image {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;       /* показує всю картинку цілком, нічого не обрізаючи */
+  object-position: center;   /* центрує картинку по горизонталі та вертикалі */
+  background-color: #0f172a; /* акуратний темний фон для полів навколо */
+  padding: 8px;              /* невеликий відступ від країв картки */
+  display: block;
+}
+
+.project-title {
+  padding: 1.2rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* Футер і посилання на профіль */
+#contact {
+  background-color: #0f172a;
+  color: #f8fafc;
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+
+#contact h2 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+#contact p {
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+}
+
+/* Контейнер для кнопок контактів */
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Єдиний стиль для всіх трьох кнопок (GitHub, LinkedIn, Telegram) */
+.contact-links a {
+  display: inline-block;
+  padding: 0.85rem 1.8rem;
+  background-color: #1e293b;
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid #38bdf8;
+  border-radius: 6px;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Ефект при наведенні на будь-яку кнопку */
+.contact-links a:hover {
+  background-color: #38bdf8;
+  color: #0f172a;
+  transform: translateY(-3px);
+}
+
+/* Медіазапит для планшетів і телефонів */
+@media (max-width: 600px) {
+  #navbar ul {
+    justify-content: center;
+    padding: 0;
+  }
+
+  #navbar a {
+    padding: 1rem;
+    font-size: 0.95rem;
+  }
+
+  #welcome-section h1 {
+    font-size: 2.2rem;
+  }
+
+  #welcome-section p {
+    font-size: 1.1rem;
+  }
+
+  #project-section {
+    padding: 3rem 1rem;
+  }
+}
